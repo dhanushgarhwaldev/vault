@@ -1,0 +1,26 @@
+/* ---------- critical: curtain + wordmark. Inline, no downloads, paints first ---------- */
+/* Wordmark font: 5-glyph, vertically extended subset of Big Shoulders, (c) The Big Shoulders Project Authors, SIL OFL 1.1 (openfontlicense.org) */
+@font-face{font-family:VaultTall;src:url(data:font/woff;base64,d09GRgABAAAAAAToAAwAAAAABkgAAgCDAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABjAAAAEgAAABgdGpkiVNUQVQAAAS0AAAAMgAAADLqWd7FY21hcAAAAewAAAA7AAAARABgAQFnYXNwAAAErAAAAAgAAAAIAAAAEGdseWYAAAI4AAABGAAAASS1cukEaGVhZAAAARwAAAA2AAAANiaxW11oaGVhAAABVAAAACAAAAAkDHYNoGhtdHgAAAHUAAAAGAAAABgXcwFzbG9jYQAAAigAAAAOAAAADgD1AKptYXhwAAABdAAAABgAAAAgAAkAHW5hbWUAAANQAAABRgAAArRCvlg3cG9zdAAABJgAAAATAAAAIP+zACgAAQAAAAIAg6We79tfDzz1AAMH0AAAAADcukNLAAAAAOcxyj0AC//nA6EIoAABAAYAAgAAAAAAAHicY2BkYOA48f8IAwPrLwZuBh7mhewXGFABGwCC/QUseJxjYGRgYGBjkGFgYgABRgY0AAAD3AAneJxjYGHuYdrDwMrAwCrCsoGBgWEahGbaw6DBdIEBFTAiczzyAxQYFjA4MoRxnPh/hIGB4wSDDUwNywaOBQwMDAoM7ABTugzBBfoAWwOzACgDAgBpAyoACwPUAFcDxgAleJxjYGBgYmBgYGZgYBBhYGZgBNMsDAYMDAwcDBxgOUcGH4aw//+hrJD///8f+L/t/3qwWjAAAOO/C1sAAAAAAAAgADAAQwB6AJIAAHicHc4xS0JRGIfx//u+1zwZQveeCiMwTlo4J0VBa0bQckGwaLGlcCpwaWpoCvoEOp22moSm+gDh6NLgEEQ0JBQ0RHmh7jF0/sHDA0YBkEtlkUQaqGujjRjRRZGcFDr00HFR3n3nN55y2f2ssv0qDRzJGr3yTnwLEGoAfyiLBFD3jW/8GhGdKxs1XHvoE4BkR30cjNz4NO1+RLt+8ojWXTtqgFAZvMmZspgDNheWhCe1YQ701ExxeXUlCFhMEAiP0fvjvXgekbBwaXurREJC5FFC7mZ7lKaWHFLLvcTX8Y17DsvlkAxXeJfmXfjXdKH76g2fFgG5UhbjQF2M1kWtjcRdSh1n9jInlOoq+3sR+/zpnfar/03TTtl4nJ2SwUrDQBRFT6qLCurChbgQHFypSGNdCHbXCoJQUGmpS0nTSRuJmZJMrPXL+g0u/RY/QPI6RUN3LgYuc+979743A9SJ2MDb3AIW4LDHHguHa9T5dHjHO+bL4V2uvO8l9vZ/Nd4hB7Uzh4/YrnW4wTBlTkbMmAkWxSUXNLlG0WeCRtERVtFjgqEgYYQmI0fxQIbhBU0o1W0KrOiW/Il0tUzJaeHjMyYWRcGQBiGGV3zeMVjmTKWTwWcors/ka66nDAjkxtInICGhgxFFmTkW51sMqWTqYYiwzAjIZKKlIiEmRJOSoxmhKEidi5KMWqrv6KK4l2xppXO30uEcxcBljEWjaNKQo/4kq/qu0gS8ERCTEDAkEWbmdlWypW+bR8GWFmpts8YljFy+qk9D3mT8z6pyeitMuW8lE36geUKv/s4PFEtyHwAAeJxjYGYAg/8bGDQYsAAAK30B2wAAAQAB//8ADwABAAEACAACAAAAFAABAAAAJAACb3BzegEcAAB3Z2h0AR8AAQACAAEAAQAAARYCvAAAAAA=) format("woff");font-display:block}
+html{background:#17020a}
+.vm{display:flex;gap:.085em;font-family:VaultTall,Impact,sans-serif;font-weight:400;line-height:1.17;isolation:isolate}
+.vm b{display:block;position:relative;font-weight:400;animation:lt 1.1s ease-out both}
+.vm b::before{content:attr(data-l);position:absolute;left:0;top:0;color:var(--ex);text-shadow:0 .012em 0 var(--ex),0 .024em 0 var(--ex),0 .036em 0 var(--ex),0 .08em .14em rgba(0,0,0,.42)}
+.vm i{display:block;position:relative;font-style:normal;color:transparent;background:linear-gradient(104deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 140% 0/320% 100% no-repeat,linear-gradient(180deg,var(--w1) 10%,var(--w2) 50%,var(--w3) 64%,var(--w2) 96%);-webkit-background-clip:text;background-clip:text;animation:gleam 5s calc(var(--n)*.11s + .5s) ease-in-out infinite}
+@keyframes lt{from{opacity:0}}
+@keyframes gleam{0%{background-position:140% 0,0 0}34%,100%{background-position:-40% 0,0 0}}
+#cur{position:fixed;inset:0;z-index:99999;overflow:hidden;contain:strict;background:radial-gradient(75% 65% at 50% 66%,rgba(255,20,90,.35),rgba(20,0,6,.6)),repeating-linear-gradient(90deg,#2a0009 0,#8d0229 3.2vw,#c4063f 4.4vw,#6d011f 6vw,#2a0009 8.4vw)}
+#cur.wg,#cur.css{background:none}#cur.open{pointer-events:none}
+#cur canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cmark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity .55s ease,transform 1s cubic-bezier(.5,0,.3,1)}
+.cmark::before{content:"";position:absolute;width:120vmin;height:90vmin;background:radial-gradient(closest-side,rgba(10,0,3,.68),rgba(10,0,3,.52) 28%,rgba(10,0,3,.28) 52%,rgba(10,0,3,.09) 76%,transparent)}
+.cmark .vm{--w1:#fff7d6;--w2:#f4c260;--w3:#b36d17;--ex:#4c1503;font-size:clamp(76px,min(19vw,25vh),230px);gap:.365em}
+.cmark small{position:relative;display:flex;align-items:center;gap:14px;margin-top:2.2vmin;font:500 clamp(10px,1.7vmin,15px)/1 Poppins,system-ui,sans-serif;letter-spacing:.55em;text-transform:uppercase;color:#ffe4ad;animation:fadein .9s .45s both}
+.cmark small::before,.cmark small::after{content:"";width:clamp(30px,8vw,90px);height:1px;background:linear-gradient(90deg,transparent,#f4c260)}
+.cmark small::after{scale:-1 1;margin-left:-.55em}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+#cur.open .cmark{opacity:0}
+/* fallback when WebGL is unavailable: pleats that leave one after another, like a wave */
+#cur .pl{position:absolute;top:-2%;height:104%;width:calc(50%/9 + 3px);background:linear-gradient(90deg,#2a0009,#8d0229 28%,#e00a4e 50%,#8d0229 72%,#2a0009);box-shadow:0 0 18px rgba(0,0,0,.5);animation:sway 2.6s calc(var(--k)*-.23s) ease-in-out infinite alternate;transition:translate 1.5s cubic-bezier(.65,0,.3,1),scale 1.5s cubic-bezier(.65,0,.3,1)}
+@keyframes sway{from{transform:skewX(-.9deg)}to{transform:skewX(.9deg) scaleX(1.07)}}
+#cur.open .pl{translate:calc(var(--s)*58vw) 0;scale:.5 1}
+#cur.fade{opacity:0;transition:opacity .4s}

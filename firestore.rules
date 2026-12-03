@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // A request counts only if it is signed in with Google AND targets that user's own subtree.
+    function mine(uid) {
+      return request.auth != null
+          && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    // Size guards: no document can ever grow near Firestore's 1 MB limit.
+    function userOk(d) {
+      return d.keys().hasOnly(['goal', 'seq'])
+          && d.get('goal', 0) is int && d.get('goal', 0) >= 0 && d.get('goal', 0) <= 100000
+          && d.get('seq', 0) is int  && d.get('seq', 0) >= 0;
+    }
+    function bookOk(d) {
+      return d.keys().hasOnly(['title', 'cover', 'total', 's', 'g', 'pages', 'days', 't'])
+          && d.get('title', '') is string && d.get('title', '').size() <= 160
+          && d.get('cover', '') is string && d.get('cover', '').size() <= 300000   // ~300 KB: a 300x450 JPEG is ~30-60 KB
+          && d.get('total', 0) is int && d.get('total', 0) >= 0 && d.get('total', 0) <= 1000000
+          && d.get('s', '') is string && d.get('s', '').size() <= 10
+          && d.get('g', {}) is map && d.get('g', {}).size() <= 3
+          && d.get('pages', 0) is int && d.get('days', 0) is int
+          && d.get('t', 0) is int;
+    }
+    function monthOk(d) {
+      return d.keys().hasOnly(['d']) && d.get('d', {}) is map && d.get('d', {}).size() <= 31;   // one entry per day
+    }
+
+    match /users/{uid} {
+      allow read: if mine(uid);
+      allow create, update: if mine(uid) && userOk(request.resource.data);
+
+      match /books/{id} {
+        allow read, delete: if mine(uid);
+        allow create, update: if mine(uid) && bookOk(request.resource.data);
+
+        match /months/{m} {
+          allow read, delete: if mine(uid);
+          allow create, update: if mine(uid) && m.matches('[0-9]{4}-[0-9]{2}') && monthOk(request.resource.data);
+        }
+      }
+    }
+
+    // everything else (including the old top-level /books and /meta): closed
+    match /{document=**} { allow read, write: if false; }
+  }
+}
